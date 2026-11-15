@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
+import { sendPublishEmail } from "@/lib/email/sendPublishEmail";
 
 export type StatusAction = "approve" | "publish" | "back_to_draft";
 
@@ -33,7 +34,14 @@ export async function changeStatus(
   if (!data || data.length === 0) {
     return { error: "Could not change the status: post not found or no permission." };
   }
-
+    if (action === "publish") {
+    try {
+      await sendPublishEmail(id);
+    } catch (e) {
+      // Never block publishing because of an email problem.
+      console.error("Publish email failed:", e);
+    }
+  }
   redirect("/admin");
 }
 
