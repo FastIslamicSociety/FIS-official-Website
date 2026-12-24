@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Shadows+Into+Light&family=Noto+Nastaliq+Urdu:wght@500&family=Playfair+Display:ital,wght@0,500;0,900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Archivo:wght@500;700&family=Shadows+Into+Light&family=Noto+Nastaliq+Urdu:wght@500&family=Playfair+Display:ital,wght@0,500;0,900;1,400&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -520,6 +520,50 @@
     .send { width: 100%; justify-content: center; }
     .wall { padding: 10vh 0 0; }
   }
+
+  /* ===== new envelope construction, same colours ===== */
+  .mail { --eh: clamp(230px, 24vw, 330px); --flap: .57; --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .22 0'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>"); }
+  .letter { background-image: var(--grain); }
+  .env-front { background: none; clip-path: none; filter: drop-shadow(0 0 1px rgba(90,65,20,.35)); }
+  .env-front::before { display: none; }
+  .env-front span { position: absolute; inset: 0; filter: drop-shadow(0 -1px 4px rgba(70,45,10,.38)); }
+  .env-front i { position: absolute; inset: 0; border-radius: 6px; }
+  .env-front .l { background: var(--grain), linear-gradient(90deg, #e9d8aa, #dfc993); clip-path: polygon(0 0, 47% 50%, 52% 56%, 47% 62%, 0 100%); }
+  .env-front .r { background: var(--grain), linear-gradient(270deg, #e9d8aa, #dfc993); clip-path: polygon(100% 0, 100% 100%, 53% 62%, 48% 56%, 53% 50%); }
+  .env-front .b { background: var(--grain), linear-gradient(#efe0b6, #dcc58f); clip-path: polygon(0 100%, 45% 49%, 48% 46.5%, 52% 46.5%, 55% 49%, 100% 100%); }
+  .flap i { clip-path: polygon(0 0, 100% 0, 56% 90%, 53% 97%, 50% 99%, 47% 97%, 44% 90%); }
+  .flap .out { background: var(--grain), linear-gradient(#e6d3a3, #d3ba80); }
+  .seal { width: 76px; height: 76px; margin: 0 0 -38px -38px; border: 7px solid #c99537; border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%; box-shadow: inset 0 0 6px rgba(0,0,0,.4), 0 0 0 2px #b07f2a, 0 5px 9px rgba(0,0,0,.45); }
+
+  /* answered card */
+  .list { background: #f3ead2; color: var(--ink); padding: 6px 26px; border: 0; box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+  .qa, .skel { border-color: rgba(42,33,24,.2); }
+  .qa .a, .empty { color: var(--ink); }
+  .qa .cat, .qa summary:hover .q { color: #8a5f14; }
+
+  /* ===== new headings: centred, script title, no stacked giants ===== */
+  main { display: block; max-width: 760px; margin: 0 auto; }
+  .hero { text-align: center; padding-top: calc(var(--nav) + 5vh); }
+  .hero small, .hero p { display: none; }
+  .hero h1 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(64px, 10vw, 120px); color: var(--gold); }
+  .stage { position: static; width: min(620px, 100%); margin: 3vh auto 0; }
+  .wall { max-width: none; padding-top: 11vh; }
+  .wall .sub { display: none; }
+  .wall h2 { display: flex; align-items: center; gap: 16px; font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
+  .wall h2::before, .wall h2::after { content: ""; flex: 1; height: 1px; background: rgba(217,164,65,.45); }
+
+  /* ===== cotton paper, gold foil edges, patterned lining, wax ===== */
+  .mail { --tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='2.4'><feDistantLight azimuth='45' elevation='65'/></feDiffuseLighting></filter><rect width='320' height='320' filter='url(%23c)'/></svg>");
+    --lining: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23d9a441' stroke-opacity='.6'><path d='M12 12h20v20H12zM22 8l14 14-14 14L8 22z'/></svg>"); }
+  .letter, .env-front .l, .env-front .r, .env-front .b, .flap .out { background-blend-mode: multiply; }
+  .letter { background: var(--tex), #fbf5e6; }
+  .env-front .l, .env-front .r { background: var(--tex), #f3e6c4; }
+  .env-front .b { background: var(--tex), #f8ecca; }
+  .flap .out { background: var(--tex), #eedfb8; }
+  .env-back, .flap .in { background: var(--lining), var(--green); }
+  .env-front span { filter: drop-shadow(0 -1.5px 0 #b98a34) drop-shadow(0 -4px 5px rgba(50,30,5,.35)); }
+  .flapwrap { filter: drop-shadow(0 2px 0 #b98a34) drop-shadow(0 7px 6px rgba(0,0,0,.35)); }
+  .seal { border-color: #7e241c; box-shadow: inset 0 0 8px rgba(0,0,0,.55), 0 0 0 3px #8f2d23, 0 5px 9px rgba(0,0,0,.5); }
 </style>
 </head>
 <body>
@@ -557,15 +601,7 @@
           <label class="lbl" for="q">Your question</label>
           <textarea id="q" name="question" maxlength="600" placeholder="ask away..."></textarea>
 
-          <div class="topic" role="radiogroup" aria-label="What is it about?">
-            <span class="t">About</span>
-            <label class="chip"><input type="radio" name="category" value="Aqeedah"><span>Aqeedah</span></label>
-            <label class="chip"><input type="radio" name="category" value="Fiqh"><span>Fiqh</span></label>
-            <label class="chip"><input type="radio" name="category" value="Daily life"><span>Daily life</span></label>
-            <label class="chip"><input type="radio" name="category" value="Uni life"><span>Uni life</span></label>
-            <label class="chip"><input type="radio" name="category" value="Other" checked><span>Other</span></label>
-            <span class="left" id="left" aria-live="polite"></span>
-          </div>
+          <span class="left" id="left" aria-live="polite"></span>
 
           <div class="reply">
             <label for="email">Want a personal reply? (optional)</label>
@@ -583,8 +619,7 @@
         </form>
 
         <!-- front of the envelope -->
-        <div class="env-front">
-        </div>
+        <div class="env-front"><span><i class="l"></i></span><span><i class="r"></i></span><span><i class="b"></i></span></div>
 
         <img class="seal" id="seal" alt="" aria-hidden="true">
 
@@ -890,5 +925,6 @@
     }
   })();
 </script>
+<script src="/cursor.js"></script>
 </body>
 </html>
